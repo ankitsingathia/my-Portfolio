@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaHome, FaUser, FaCode, FaFileAlt, FaBars, FaTimes, FaStar, FaCodeBranch } from 'react-icons/fa';
+import { FaHome, FaUser, FaCode, FaFileAlt, FaBars, FaTimes, FaGithub } from 'react-icons/fa';
 import './header.scss';
 
 const Header: React.FC = () => {
@@ -41,14 +41,13 @@ const Header: React.FC = () => {
         </a>
         <a
           className="button"
-          href="https://github.com/ankitsingathia/my-Portfolio"
+          href="https://github.com/ankitsingathia"
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setIsOpen(false)}
         >
-          <FaStar />
-          <span className="button-label">Star&nbsp;/&nbsp;Fork</span>
-          <FaCodeBranch />
+          <FaGithub />
+          <span className="button-label">GitHub</span>
         </a>
       </nav>
     </header>

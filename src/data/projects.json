@@ -1,73 +1,6 @@
 {
   "projects": [
     {
-      "id": "wanderly",
-      "title": "Wanderly",
-      "description": "An AI-powered trip planner that generates personalized day-wise itineraries using Google Gemini AI, featuring destination search and Firebase integration.",
-      "featured": true,
-      "category": "big",
-      "technologies": {
-        "languages": [
-          "JavaScript",
-          "HTML",
-          "CSS"
-        ],
-        "frameworks": [
-          "React",
-          "Tailwind CSS"
-        ],
-        "libraries": [
-          "Google Gemini AI",
-          "Firebase Firestore",
-          "Google Places API",
-          "ShadCN"
-        ]
-      },
-      "tags": [
-        "Full-Stack",
-        "AI",
-        "Travel Planner",
-        "Google Gemini"
-      ],
-      "links": {
-        "github": "https://github.com/ankitsingathia/tripplanner",
-        "demo": "https://tripplanner-jtno.onrender.com"
-      },
-      "media": "wanderly"
-    },
-    {
-      "id": "mdps",
-      "title": "Multiple Disease Prediction System (MDPS)",
-      "description": "A professional, AI-driven healthcare system using machine learning to predict diseases based on user input, featuring a modern glassmorphism UI.",
-      "featured": true,
-      "category": "big",
-      "technologies": {
-        "languages": [
-          "Python"
-        ],
-        "frameworks": [
-          "Streamlit"
-        ],
-        "libraries": [
-          "Scikit-Learn",
-          "Pickle",
-          "Pandas",
-          "NumPy"
-        ]
-      },
-      "tags": [
-        "Machine Learning",
-        "Healthcare",
-        "Python",
-        "Streamlit"
-      ],
-      "links": {
-        "github": "https://github.com/ankitsingathia/MDPS",
-        "demo": "https://lb6qshk8uqrhexvgmuthwy.streamlit.app/"
-      },
-      "media": "mdps"
-    },
-    {
       "id": "nport-lending",
       "title": "Securities Lending Exposure in US Funds",
       "description": "Who borrows securities from 12,944 US mutual funds and ETFs, how concentrated that borrowing is, and whether collateral covers it, from four quarters of SEC Form N-PORT filings. Borrower names are resolved to parent groups through the GLEIF registry, and a two-page Power BI report sits on top.",
@@ -137,9 +70,9 @@
       "media": "ga4-analytics"
     },
     {
-      "id": "chat-app",
-      "title": "Real-Time Chat Application",
-      "description": "A full-stack MERN chat app with real-time bidirectional messaging via Socket.io, featuring JWT authentication and Cloudinary integration for media.",
+      "id": "wanderly",
+      "title": "Wanderly",
+      "description": "AI trip planner in React and Express. The server looks the destination up on OpenStreetMap, puts real nearby places into the prompt, and Gemini returns each day's plan as JSON, which the server validates and fills in before the UI sees it. Server tests run in CI.",
       "featured": true,
       "category": "big",
       "technologies": {
@@ -147,29 +80,61 @@
           "JavaScript"
         ],
         "frameworks": [
-          "MongoDB",
-          "Express",
           "React",
-          "Node.js"
+          "Express",
+          "Tailwind CSS"
         ],
         "libraries": [
-          "Socket.io",
-          "JWT",
-          "Cloudinary",
-          "Tailwind CSS"
+          "Gemini API",
+          "OpenStreetMap",
+          "Leaflet",
+          "Firebase",
+          "Vitest"
         ]
       },
       "tags": [
-        "MERN Stack",
-        "Socket.io",
-        "Real-Time",
-        "Full-Stack"
+        "Full-Stack",
+        "AI",
+        "Travel Planner",
+        "Google Gemini"
       ],
       "links": {
-        "github": "https://github.com/ankitsingathia/Realtime-Chat-App",
-        "demo": null
+        "github": "https://github.com/ankitsingathia/tripplanner",
+        "demo": "https://tripplanner-jtno.onrender.com"
       },
-      "media": "chat-app"
+      "media": "wanderly"
+    },
+    {
+      "id": "mdps",
+      "title": "Multiple Disease Prediction System (MDPS)",
+      "description": "Streamlit app with nine screening modules and a lab report parser that reads 22 values from PDF reports and flags them against reference ranges. I tested the inherited model files with known-answer inputs and documented the faults I found.",
+      "featured": true,
+      "category": "big",
+      "technologies": {
+        "languages": [
+          "Python"
+        ],
+        "frameworks": [
+          "Streamlit"
+        ],
+        "libraries": [
+          "scikit-learn",
+          "pandas",
+          "Plotly",
+          "SQLite"
+        ]
+      },
+      "tags": [
+        "Machine Learning",
+        "Healthcare",
+        "Python",
+        "Streamlit"
+      ],
+      "links": {
+        "github": "https://github.com/ankitsingathia/MDPS",
+        "demo": "https://lb6qshk8uqrhexvgmuthwy.streamlit.app/"
+      },
+      "media": "mdps"
     },
     {
       "id": "portfolio",
@@ -187,9 +152,8 @@
           "React"
         ],
         "libraries": [
-          "Styled Components",
           "React Router",
-          "React Spring"
+          "Styled Components"
         ]
       },
       "tags": [

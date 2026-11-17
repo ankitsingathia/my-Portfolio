@@ -3,7 +3,7 @@
 </div>
 
 <h3 align="center">
-  A fully-custom, responsive, and modern ReactTS portfolio!
+  My portfolio site, built with React and TypeScript.
 </h3>
 
 <p align="center">
@@ -22,9 +22,6 @@ Technologies used:
     <img src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white" alt="NodeJS">
 </p>
 
-<h6 align="center">
-  Like what you see? Give me a ⭐ to support my work!  
-</h6>
 
 
 <!--

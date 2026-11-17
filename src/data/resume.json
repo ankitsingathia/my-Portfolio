@@ -34,24 +34,34 @@
       "title": "Experience",
       "entries": [
         {
+          "title": "Graduate Engineer Trainee (GET), Energy & Utilities",
+          "company": "@Jindal SAW Limited, Nashik",
+          "dates": "July 2026 - Present",
+          "bulletPoints": [
+            "Built an in-house tool that automates the monthly provisional electricity bill: work that took two people about a day now runs in under 5 seconds, verified by matching 270,816 cells against the manual version with zero differences.",
+            "Traced an error in the plant's daily MIS report (23 sheets, 13,000+ formulas): a SUM range starting one row late dropped day 1 from every monthly total. Fixed it so the report ties exactly to the bill.",
+            "Added exception flags to 1,745 calculations so missing readings are caught before the cost-centre allocation that goes into SAP."
+          ]
+        },
+        {
           "title": "Software Development Intern",
           "company": "@Bharti Airtel Limited",
           "dates": "May 2025 - July 2025",
           "bulletPoints": [
             "Developed a RAG-powered AI customer support chatbot using Python, LangChain, and Gemini API to resolve network outage queries, recharge issues, and complaint tickets for internal support agents.",
-            "Built a FAISS vector knowledge base over 500+ Airtel FAQ documents and piped real-time tower status from MySQL into the retrieval context, enabling grounded, hallucination-resistant responses.",
+            "Built a FAISS vector knowledge base over 200+ Airtel FAQ documents and piped real-time tower status from MySQL into the retrieval context, enabling grounded, hallucination-resistant responses.",
             "Designed a Flask + WebSocket backend for real-time bidirectional chat with Redis session caching for concurrent users; implemented intent-based prompt routing across billing, outage, and plan-upgrade flows."
           ]
         }
       ]
     },
     {
-      "title": "Certifications",
+      "title": "Courses",
       "entries": [
         {
           "title": "Full-Stack AI Engineer 2026: ML, Generative AI",
           "company": "@Udemy",
-          "dates": "2026 - Present",
+          "dates": "In progress",
           "bulletPoints": [
             "Covers Python, Machine Learning, Deep Learning, MLOps, LLMs, and Generative AI through production-grade hands-on projects."
           ]
@@ -72,16 +82,16 @@
         {
           "title": "LeetCode",
           "company": "@LeetCode",
-          "dates": "Rating: 1790",
+          "dates": "Rating: 1887 (Knight, top 5.1%)",
           "bulletPoints": [
-            "Solved 1000+ problems spanning arrays, DP, graphs, trees, and system design.",
+            "Solved 1000+ problems across arrays, DP, graphs and trees.",
             "Profile: AnkitSingahia"
           ]
         },
         {
           "title": "CodeChef 3-Star",
           "company": "@CodeChef",
-          "dates": "Rating: 1651",
+          "dates": "Max rating: 1656",
           "bulletPoints": [
             "Competitive Programming profile: ankitsingathia"
           ]
@@ -104,7 +114,7 @@
           "company": "",
           "dates": "",
           "bulletPoints": [
-            "React.js, Node.js, Express.js, Flask, LangChain, Socket.io, Tailwind CSS, scikit-learn, pandas"
+            "React, Node.js, Express, Flask, LangChain, Socket.IO, Tailwind CSS, dbt, pandas, scikit-learn, Streamlit"
           ]
         },
         {
@@ -112,7 +122,7 @@
           "company": "",
           "dates": "",
           "bulletPoints": [
-            "MongoDB, MySQL, Firebase Firestore, Redis, FAISS (vector store)"
+            "MySQL, DuckDB, BigQuery, SQLite, Firebase Firestore, MongoDB, Redis, FAISS (vector store)"
           ]
         },
         {
@@ -120,7 +130,7 @@
           "company": "",
           "dates": "",
           "bulletPoints": [
-            "Git, GitHub, AWS (EC2), Vercel, Render, Postman, Streamlit Cloud, VS Code"
+            "Git, GitHub Actions, pytest, Power BI, Excel, SAP ECC (MM), Render, Streamlit Cloud, VS Code"
           ]
         },
         {
@@ -128,7 +138,7 @@
           "company": "",
           "dates": "",
           "bulletPoints": [
-            "Gemini API, Overpass API, Twilio API, Google OAuth, RESTful APIs, WebSocket"
+            "Gemini API, OpenStreetMap (Nominatim, Overpass), GLEIF API, Firebase Auth, REST, WebSocket"
           ]
         },
         {
@@ -136,7 +146,7 @@
           "company": "",
           "dates": "",
           "bulletPoints": [
-            "Data Structures & Algorithms, System Design, RAG, OOPs, DBMS, ML Pipelines, Linux"
+            "Data Structures & Algorithms, OOP, DBMS, RAG, data quality testing, A/B test design"
           ]
         }
       ]

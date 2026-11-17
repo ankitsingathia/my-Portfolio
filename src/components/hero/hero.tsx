@@ -267,15 +267,13 @@ const topLines = [
 ]; // Array of possible headline texts
 
 const typewriterTexts = [
-  "Software Development Intern @ Airtel",
-  "B.Tech @ MNIT Jaipur",
-  "LeetCode DSA Practice",
-  "CodeChef 3-Star (1651)",
-  "AI Enthusiast",
-  "Full-Stack Developer",
-  "Competitive Programmer",
-  "MERN Stack & React Expert",
-  "Final Year @ MNIT ECE"
+  "Graduate Engineer Trainee @ Jindal SAW",
+  "Ex-Software Development Intern @ Airtel",
+  "B.Tech ECE @ MNIT Jaipur, 2026",
+  "Software engineer who works with data",
+  "SQL, Python, React, Node",
+  "LeetCode 1887 (Knight)",
+  "CodeChef 3-Star"
 ]; // Array of texts for the typewriter effect
 
 // Main Hero component
@@ -416,9 +414,9 @@ const Hero: React.FC = () => {
           </TalkLink>
         ) : (
           <TalkLink
-            href="mailto:toankitsingathia@gmail.com?subject=Speaking Opportunity"
+            href="mailto:toankitsingathia@gmail.com?subject=Opportunity"
           >
-            Next talk: <span className="event-name">Your event?</span>
+            Open to SDE and data roles: <span className="event-name">get in touch</span>
           </TalkLink>
         )}
       </LeftContainer>
