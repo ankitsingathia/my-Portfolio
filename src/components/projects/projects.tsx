@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { FaGithub, FaGlobe, FaSearch } from 'react-icons/fa';
 import './projects.scss';
 
@@ -6,21 +6,22 @@ import './projects.scss';
 // GIFs -- see project_media.tsx for why.
 import ProjectMedia, { MediaAsset } from './project_media';
 
-import portfolioWebm from '../../assets/projects/video/Portfolio.webm';
-import portfolioMp4 from '../../assets/projects/video/Portfolio.mp4';
-import portfolioPoster from '../../assets/projects/video/Portfolio-poster.webp';
 import wanderlyWebm from '../../assets/projects/video/wanderly.webm';
 import wanderlyMp4 from '../../assets/projects/video/wanderly.mp4';
 import wanderlyPoster from '../../assets/projects/video/wanderly-poster.webp';
-import mdpsWebm from '../../assets/projects/video/mdpsgif.webm';
-import mdpsMp4 from '../../assets/projects/video/mdpsgif.mp4';
-import mdpsPoster from '../../assets/projects/video/mdpsgif-poster.webp';
-import chatAppImg from '../../assets/projects/ChatApp.webp';
 import nportImg from '../../assets/projects/nport.webp';
 import ga4Img from '../../assets/projects/ga4.webp';
+import codetogetherImg from '../../assets/projects/codetogether.webp';
+import configtraceImg from '../../assets/projects/configtrace.webp';
+import limitlockImg from '../../assets/projects/limitlock.webp';
+import steelImg from '../../assets/projects/steel.webp';
+import industrialsenseImg from '../../assets/projects/industrialsense.webp';
+import uavImg from '../../assets/projects/uav.webp';
 
 // Import projects data
-import projectsData from '../../data/projects.json'; 
+import projectsData from '../../data/projects.json';
+import { inTrack, useTrack } from '../../track';
+import TrackSwitch from '../track_switch/track_switch';
 
 // Project interface for type safety
 interface Project {
@@ -28,8 +29,8 @@ interface Project {
   title: string;
   description: string;
   media: string;
+  tracks: string[];
   featured: boolean;
-  category: 'big' | 'small';
   technologies: {
     languages: string[];
     frameworks: string[];
@@ -39,40 +40,54 @@ interface Project {
   links: {
     github: string;
     demo: string | null;
+    demoLabel?: string;
   };
 }
 
 
 // Asset mapping for project previews
 const mediaMap: { [key: string]: MediaAsset } = {
-  portfolio: { poster: portfolioPoster, webm: portfolioWebm, mp4: portfolioMp4 },
+  codetogether: { poster: codetogetherImg },
+  configtrace: { poster: configtraceImg },
   wanderly: { poster: wanderlyPoster, webm: wanderlyWebm, mp4: wanderlyMp4 },
-  mdps: { poster: mdpsPoster, webm: mdpsWebm, mp4: mdpsMp4 },
-  'chat-app': { poster: chatAppImg },
+  limitlock: { poster: limitlockImg },
   'nport-lending': { poster: nportImg },
   'ga4-analytics': { poster: ga4Img },
+  'steel-peak-demand': { poster: steelImg },
+  industrialsense: { poster: industrialsenseImg },
+  'uav-tracking': { poster: uavImg },
 };
 
 const Projects: React.FC = () => {
+  const { track } = useTrack();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
 
+  const trackProjects = useMemo(
+    () => (projectsData.projects as Project[]).filter(project => inTrack(project, track)),
+    [track]
+  );
+
+  // A tag or search from the other view may match nothing in this one
+  useEffect(() => {
+    setSelectedTag(null);
+    setSearchTerm('');
+  }, [track]);
+
   // Get all unique tags from projects
   const allTags = useMemo(() => {
     const tags = new Set<string>();
-    (projectsData.projects as Project[]).forEach(project => {
+    trackProjects.forEach(project => {
       project.tags.forEach(tag => tags.add(tag));
     });
     return Array.from(tags).sort();
-  }, []);
+  }, [trackProjects]);
 
   // Filter and order projects based on search term, selected tag, and featured toggle
   const filteredProjects = useMemo(() => {
-    const allProjects = (projectsData.projects as Project[]);
-
     // Base filter: search + tag always apply across all projects
-    let filtered = allProjects.filter(project => {
+    let filtered = trackProjects.filter(project => {
       const query = searchTerm.toLowerCase();
       const matchesSearch =
         project.title.toLowerCase().includes(query) ||
@@ -100,12 +115,9 @@ const Projects: React.FC = () => {
     });
 
     return filtered;
-  }, [searchTerm, selectedTag, showAll]);
+  }, [trackProjects, searchTerm, selectedTag, showAll]);
 
-  const bigProjects = filteredProjects.filter(project => project.category === 'big');
-  const smallProjects = filteredProjects.filter(project => project.category === 'small');
-
-  const renderTechnologies = (technologies: Project['technologies'], isSmall: boolean = false) => {
+  const renderTechnologies = (technologies: Project['technologies']) => {
     const allTech = [
       ...technologies.languages,
       ...technologies.frameworks,
@@ -124,13 +136,16 @@ const Projects: React.FC = () => {
     );
   };
 
-  const renderProject = (project: Project, isSmall: boolean = false) => {
-    const media = mediaMap[project.media] || mediaMap.portfolio;
-    const containerClass = isSmall ? 'small-project' : 'project-container';
+  const renderProject = (project: Project) => {
+    const media = mediaMap[project.media];
 
     return (
-      <div key={project.id} className={containerClass}>
-        <ProjectMedia media={media} title={project.title} />
+      <div key={project.id} className={`project-container ${media ? '' : 'no-media'}`}>
+        {media && (
+          <div className="project-media">
+            <ProjectMedia media={media} title={project.title} />
+          </div>
+        )}
         <div className="project-content">
           <div className="project-header">
             <h3>{project.title}</h3>
@@ -141,21 +156,15 @@ const Projects: React.FC = () => {
             </div>
           </div>
           <p className="project-description">{project.description}</p>
-          {renderTechnologies(project.technologies, isSmall)}
+          {renderTechnologies(project.technologies)}
           <div className="project-links">
             <a href={project.links.github} target="_blank" rel="noopener noreferrer">
               <FaGithub /> See on GitHub
             </a>
-            {project.links.demo ? (
+            {project.links.demo && (
               <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
-                <FaGlobe /> Try it Out
+                <FaGlobe /> {project.links.demoLabel || 'Try it out'}
               </a>
-            ) : (
-              /* No live demo yet. Render it as plainly unavailable rather than as
-                 a link-alike that only fires an alert. */
-              <span className="demo-unavailable">
-                <FaGlobe /> Demo coming soon
-              </span>
             )}
           </div>
         </div>
@@ -166,7 +175,8 @@ const Projects: React.FC = () => {
   return (
     <div className="projects-container" id="projects">
       <h2 className="section-title">Projects</h2>
-      
+      <TrackSwitch />
+
       <div className="projects-controls">
         <div className="search-section">
           <div className="search-bar">
@@ -211,34 +221,7 @@ const Projects: React.FC = () => {
             No projects found matching your search criteria.
           </div>
         ) : (
-          <>
-            {bigProjects.length > 0 && (
-              <div className="big-projects-container">
-                {bigProjects.map(project => renderProject(project, false))}
-              </div>
-            )}
-  
-            {smallProjects.length > 0 && (
-              <div className="small-projects-container">
-                {smallProjects.map(project => renderProject(project, true))}
-                
-                {/* Coming Soon project - only show if not filtering and showing all or fewer than 6 projects */}
-                {!searchTerm && !selectedTag && (smallProjects.length < 4 || showAll) && (
-                  <div className="coming-soon-project">
-                    <div className="project-content">
-                      <h3>More Projects Coming Soon...</h3>
-                      <p>Stay tuned for more exciting projects!</p>
-                      <div className="project-links">
-                        <a href="https://github.com/ankitsingathia" target="_blank" rel="noopener noreferrer">
-                          <FaGithub /> See on GitHub
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </>
+          filteredProjects.map(project => renderProject(project))
         )}
       </div>
     </div>

@@ -1,0 +1,33 @@
+.track-switch {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 16px;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: 12px;
+  background: rgba(30, 30, 30, 0.6);
+
+  .track-option {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #d3d3d3;
+    font-family: 'RobotoMono', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: #fff;
+    }
+
+    &.active {
+      background: #7e22ce;
+      color: #fff;
+    }
+  }
+}

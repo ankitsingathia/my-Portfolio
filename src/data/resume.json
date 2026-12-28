@@ -38,9 +38,13 @@
           "company": "@Jindal SAW Limited, Nashik",
           "dates": "July 2026 - Present",
           "bulletPoints": [
-            "Built an in-house tool that automates the monthly provisional electricity bill: work that took two people about a day now runs in under 5 seconds, verified by matching 270,816 cells against the manual version with zero differences.",
-            "Traced an error in the plant's daily MIS report (23 sheets, 13,000+ formulas): a SUM range starting one row late dropped day 1 from every monthly total. Fixed it so the report ties exactly to the bill.",
-            "Added exception flags to 1,745 calculations so missing readings are caught before the cost-centre allocation that goes into SAP."
+            "Mapped the team's five-step Excel billing process and built a MERN web app that runs it in under 7 seconds.",
+            "Matched its output to the team's hand-typed workbooks: 270,816 cells, zero differences. The check also found an error in the originals.",
+            "Kept the AI assistant's API key on the server behind a relay, never in the browser. MongoDB storage, with a file fallback.",
+            "Added a Gemini agent with 13 tools that answers by calling the app's own functions, so it never does the arithmetic itself."
+          ],
+          "tracks": [
+            "software"
           ]
         },
         {
@@ -48,9 +52,36 @@
           "company": "@Bharti Airtel Limited",
           "dates": "May 2025 - July 2025",
           "bulletPoints": [
-            "Developed a RAG-powered AI customer support chatbot using Python, LangChain, and Gemini API to resolve network outage queries, recharge issues, and complaint tickets for internal support agents.",
-            "Built a FAISS vector knowledge base over 200+ Airtel FAQ documents and piped real-time tower status from MySQL into the retrieval context, enabling grounded, hallucination-resistant responses.",
-            "Designed a Flask + WebSocket backend for real-time bidirectional chat with Redis session caching for concurrent users; implemented intent-based prompt routing across billing, outage, and plan-upgrade flows."
+            "Built a Flask + WebSocket backend for real-time support-agent chat, with Redis sessions and intent routing across billing, outage and plan queries.",
+            "Answers came from 200+ support documents (LangChain, FAISS) plus live tower status queried from MySQL."
+          ],
+          "tracks": [
+            "software"
+          ]
+        },
+        {
+          "title": "Graduate Engineer Trainee (GET), Energy & Utilities",
+          "company": "@Jindal SAW Limited, Nashik",
+          "dates": "July 2026 - Present",
+          "bulletPoints": [
+            "Reconciled the supplier's issued bill to the finance provision line by line, with every deviation explained.",
+            "Traced an error in the plant's daily MIS report (23 sheets, 13,000+ formulas): a SUM range starting one row late dropped day 1 from every monthly total. Fixed, it ties exactly to the bill.",
+            "Added exception flags to 1,745 calculations so missing readings are caught before the cost-centre allocation that goes into SAP.",
+            "Automated the monthly provisional bill from PDF statements to Excel in under 7 seconds, matching 270,816 cells with zero differences."
+          ],
+          "tracks": [
+            "data"
+          ]
+        },
+        {
+          "title": "Software Development Intern",
+          "company": "@Bharti Airtel Limited",
+          "dates": "May 2025 - July 2025",
+          "bulletPoints": [
+            "Built an internal assistant that answered support agents' outage, billing and plan queries from 200+ documents and live MySQL data, so answers matched the current network status."
+          ],
+          "tracks": [
+            "data"
           ]
         }
       ]
@@ -82,9 +113,9 @@
         {
           "title": "LeetCode",
           "company": "@LeetCode",
-          "dates": "Rating: 1887 (Knight, top 5.1%)",
+          "dates": "Rating: 1887 (Knight, top 5.2%)",
           "bulletPoints": [
-            "Solved 1000+ problems across arrays, DP, graphs and trees.",
+            "Solved 1,000+ problems across arrays, DP, graphs and trees.",
             "Profile: AnkitSingahia"
           ]
         },
@@ -105,48 +136,110 @@
           "title": "Languages",
           "company": "",
           "dates": "",
+          "tracks": [
+            "software"
+          ],
           "bulletPoints": [
-            "C++, Python, JavaScript, SQL, HTML, CSS"
+            "JavaScript, TypeScript, Python, C++, C, SQL"
           ]
         },
         {
-          "title": "Frameworks & Libraries",
+          "title": "Web & Backend",
           "company": "",
           "dates": "",
+          "tracks": [
+            "software"
+          ],
           "bulletPoints": [
-            "React, Node.js, Express, Flask, LangChain, Socket.IO, Tailwind CSS, dbt, pandas, scikit-learn, Streamlit"
+            "React, Node.js, Express, Flask, FastAPI, REST, WebSockets, Socket.IO"
           ]
         },
         {
-          "title": "Databases & Caching",
+          "title": "Data Stores",
           "company": "",
           "dates": "",
+          "tracks": [
+            "software"
+          ],
           "bulletPoints": [
-            "MySQL, DuckDB, BigQuery, SQLite, Firebase Firestore, MongoDB, Redis, FAISS (vector store)"
+            "MongoDB, MySQL, Redis, Firestore, SQLite"
           ]
         },
         {
-          "title": "Tools & Platforms",
+          "title": "Engineering",
           "company": "",
           "dates": "",
+          "tracks": [
+            "software"
+          ],
           "bulletPoints": [
-            "Git, GitHub Actions, pytest, Power BI, Excel, SAP ECC (MM), Render, Streamlit Cloud, VS Code"
+            "Git, GitHub Actions, Docker, Linux, pytest, Vitest, Render"
           ]
         },
         {
-          "title": "APIs & Services",
+          "title": "AI",
           "company": "",
           "dates": "",
+          "tracks": [
+            "software"
+          ],
           "bulletPoints": [
-            "Gemini API, OpenStreetMap (Nominatim, Overpass), GLEIF API, Firebase Auth, REST, WebSocket"
+            "Gemini API, tool calling, RAG, LangGraph, LangChain, FAISS"
           ]
         },
         {
-          "title": "Concepts",
+          "title": "Data Analysis",
           "company": "",
           "dates": "",
+          "tracks": [
+            "data"
+          ],
           "bulletPoints": [
-            "Data Structures & Algorithms, OOP, DBMS, RAG, data quality testing, A/B test design"
+            "SQL (joins, window functions, CTEs), Python (pandas), statistics and significance testing"
+          ]
+        },
+        {
+          "title": "BI & Reporting",
+          "company": "",
+          "dates": "",
+          "tracks": [
+            "data"
+          ],
+          "bulletPoints": [
+            "Power BI (DAX, star schema), Excel (PivotTables, SUMIFS), Plotly, Streamlit"
+          ]
+        },
+        {
+          "title": "Data Quality",
+          "company": "",
+          "dates": "",
+          "tracks": [
+            "data"
+          ],
+          "bulletPoints": [
+            "Validation checks, deduplication, reconciliation, exception flags, root-cause analysis"
+          ]
+        },
+        {
+          "title": "Forecasting & Testing",
+          "company": "",
+          "dates": "",
+          "tracks": [
+            "data"
+          ],
+          "bulletPoints": [
+            "Time-series forecasting, prediction intervals, leak checks, A/B test design"
+          ]
+        },
+        {
+          "title": "Tools",
+          "company": "",
+          "dates": "",
+          "tracks": [
+            "data"
+          ],
+          "bulletPoints": [
+            "BigQuery, dbt, DuckDB, MySQL, SQLite, Git, SAP ECC (MM)"
           ]
         }
       ]

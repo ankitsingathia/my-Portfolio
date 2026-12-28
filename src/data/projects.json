@@ -1,80 +1,78 @@
 {
   "projects": [
     {
-      "id": "nport-lending",
-      "title": "Securities Lending Exposure in US Funds",
-      "description": "Who borrows securities from 12,944 US mutual funds and ETFs, how concentrated that borrowing is, and whether collateral covers it, from four quarters of SEC Form N-PORT filings. Borrower names are resolved to parent groups through the GLEIF registry, and a two-page Power BI report sits on top.",
+      "id": "codetogether",
+      "title": "CodeTogether",
+      "description": "Real-time code editor. Edits sync through a Yjs CRDT, so two people typing on the same line both keep their work, and undo only touches your own edits. It runs across several server instances through Redis. Code runs in a locked-down Docker container behind a job queue. The hosted demo shows live editing; running code needs Docker, so that part works locally.",
+      "tracks": [
+        "software"
+      ],
       "featured": true,
-      "category": "big",
       "technologies": {
         "languages": [
-          "SQL",
-          "Python"
+          "JavaScript"
         ],
         "frameworks": [
-          "DuckDB",
-          "Power BI"
+          "React",
+          "Node.js",
+          "Socket.IO"
         ],
         "libraries": [
-          "pandas",
-          "Matplotlib",
-          "pytest",
-          "GLEIF API",
+          "Yjs",
+          "Redis",
+          "Docker",
           "GitHub Actions"
         ]
       },
       "tags": [
-        "Data Analysis",
-        "Finance",
-        "SQL",
-        "Power BI"
+        "Full-Stack",
+        "Real-Time"
       ],
       "links": {
-        "github": "https://github.com/ankitsingathia/nport-securities-lending",
-        "demo": "https://ankitsingathia.github.io/nport-securities-lending/docs/report.html"
+        "github": "https://github.com/ankitsingathia/codetogether",
+        "demo": "https://codetogether-client.onrender.com"
       },
-      "media": "nport-lending"
+      "media": "codetogether"
     },
     {
-      "id": "ga4-analytics",
-      "title": "Where the Google Merchandise Store Loses Its Shoppers",
-      "description": "Three months of Google Analytics 4 data from Google's own merch store, 4.3M events from 270K people. An audit of the export first found three tracking faults, including one that would have dropped a third of real buyers from the funnel, then the funnel, retention and channel analysis on the cleaned data.",
+      "id": "configtrace",
+      "title": "ConfigTrace",
+      "description": "Checks health insurance policy wordings against 14 rules from the Indian regulator. The model only copies quotes; code checks each quote word for word against the PDF and compares the values. It caught 50 of 51 planted errors with no false alarms, and found outdated terms in 4 of 8 publicly posted documents.",
+      "tracks": [
+        "software"
+      ],
       "featured": true,
-      "category": "big",
       "technologies": {
         "languages": [
-          "SQL",
-          "Python"
+          "Python",
+          "JavaScript"
         ],
         "frameworks": [
-          "BigQuery",
-          "dbt",
-          "DuckDB"
+          "LangGraph",
+          "React"
         ],
         "libraries": [
-          "pandas",
-          "SciPy",
-          "Matplotlib"
+          "Gemini API",
+          "BM25",
+          "pytest",
+          "GitHub Actions"
         ]
       },
       "tags": [
-        "Product Analytics",
-        "Data Analysis",
-        "SQL",
-        "A/B Testing"
+        "AI",
+        "Full-Stack"
       ],
       "links": {
-        "github": "https://github.com/ankitsingathia/ga4-product-analytics",
-        "demo": "https://ankitsingathia.github.io/ga4-product-analytics/docs/report.html"
+        "github": "https://github.com/ankitsingathia/configtrace",
+        "demo": "https://configtrace.onrender.com"
       },
-      "media": "ga4-analytics"
+      "media": "configtrace"
     },
     {
       "id": "wanderly",
       "title": "Wanderly",
       "description": "AI trip planner in React and Express. The server looks the destination up on OpenStreetMap, puts real nearby places into the prompt, and Gemini returns each day's plan as JSON, which the server validates and fills in before the UI sees it. Server tests run in CI.",
       "featured": true,
-      "category": "big",
       "technologies": {
         "languages": [
           "JavaScript"
@@ -102,70 +100,270 @@
         "github": "https://github.com/ankitsingathia/tripplanner",
         "demo": "https://tripplanner-jtno.onrender.com"
       },
-      "media": "wanderly"
+      "media": "wanderly",
+      "tracks": [
+        "software"
+      ]
     },
     {
-      "id": "mdps",
-      "title": "Multiple Disease Prediction System (MDPS)",
-      "description": "Streamlit app with nine screening modules and a lab report parser that reads 22 values from PDF reports and flags them against reference ranges. I tested the inherited model files with known-answer inputs and documented the faults I found.",
+      "id": "limitlock",
+      "title": "LimitLock",
+      "description": "Android app that puts daily time limits on the apps that eat your day, with three levels of strictness, a focus mode, schedules and a home screen widget. No account, no ads, no tracking. 125 unit tests, and lint and tests run in CI.",
+      "tracks": [
+        "software"
+      ],
       "featured": true,
-      "category": "big",
+      "technologies": {
+        "languages": [
+          "Kotlin"
+        ],
+        "frameworks": [
+          "Android"
+        ],
+        "libraries": [
+          "AccessibilityService",
+          "GitHub Actions"
+        ]
+      },
+      "tags": [
+        "Android"
+      ],
+      "links": {
+        "github": "https://github.com/ankitsingathia/LimitLock",
+        "demo": "https://github.com/ankitsingathia/LimitLock/releases/latest",
+        "demoLabel": "Download the APK"
+      },
+      "media": "limitlock"
+    },
+    {
+      "id": "optilink",
+      "title": "OptiLink",
+      "description": "Firmware for an optical transceiver, written in C against the CMIS register map. One hardware layer separates it from the chip, so the same code runs on a PC simulator (282 checks, 54 integration tests) and builds for a Cortex-M4 in about 10 KB. It has not run on a physical board.",
+      "tracks": [
+        "software"
+      ],
+      "featured": false,
+      "technologies": {
+        "languages": [
+          "C",
+          "Python"
+        ],
+        "frameworks": [
+          "Cortex-M4"
+        ],
+        "libraries": [
+          "CMIS",
+          "GitHub Actions"
+        ]
+      },
+      "tags": [
+        "Embedded"
+      ],
+      "links": {
+        "github": "https://github.com/ankitsingathia/optilink",
+        "demo": null
+      },
+      "media": "optilink"
+    },
+    {
+      "id": "work-queue",
+      "title": "Work Queue",
+      "description": "Header-only thread pool in C++17 over a bounded blocking queue, with backpressure and a shutdown that never drops queued jobs. Runs 1.25M jobs a second at 4 workers, and its tests run under ThreadSanitizer in CI.",
+      "tracks": [
+        "software"
+      ],
+      "featured": false,
+      "technologies": {
+        "languages": [
+          "C++"
+        ],
+        "frameworks": [],
+        "libraries": [
+          "ThreadSanitizer",
+          "GitHub Actions"
+        ]
+      },
+      "tags": [
+        "C++",
+        "Concurrency"
+      ],
+      "links": {
+        "github": "https://github.com/ankitsingathia/work-queue",
+        "demo": null
+      },
+      "media": "work-queue"
+    },
+    {
+      "id": "nport-lending",
+      "title": "Securities Lending Exposure in US Funds",
+      "description": "Who borrows securities from 12,944 US mutual funds and ETFs, how concentrated that borrowing is, and whether collateral covers it, from four quarters of SEC Form N-PORT filings. Borrower names are resolved to parent groups through the GLEIF registry, and a two-page Power BI report sits on top.",
+      "featured": true,
+      "technologies": {
+        "languages": [
+          "SQL",
+          "Python"
+        ],
+        "frameworks": [
+          "DuckDB",
+          "Power BI"
+        ],
+        "libraries": [
+          "pandas",
+          "Matplotlib",
+          "pytest",
+          "GLEIF API",
+          "GitHub Actions"
+        ]
+      },
+      "tags": [
+        "Data Analysis",
+        "Finance",
+        "SQL",
+        "Power BI"
+      ],
+      "links": {
+        "github": "https://github.com/ankitsingathia/nport-securities-lending",
+        "demo": "https://ankitsingathia.github.io/nport-securities-lending/docs/report.html",
+        "demoLabel": "Read the report"
+      },
+      "media": "nport-lending",
+      "tracks": [
+        "data"
+      ]
+    },
+    {
+      "id": "ga4-analytics",
+      "title": "Where the Google Merchandise Store Loses Its Shoppers",
+      "description": "Three months of Google Analytics 4 data from Google's own merch store, 4.3M events from 270K people. An audit of the export first found three tracking faults, including one that would have dropped a third of real buyers from the funnel, then the funnel, retention and channel analysis on the cleaned data.",
+      "featured": true,
+      "technologies": {
+        "languages": [
+          "SQL",
+          "Python"
+        ],
+        "frameworks": [
+          "BigQuery",
+          "dbt",
+          "DuckDB"
+        ],
+        "libraries": [
+          "pandas",
+          "SciPy",
+          "Matplotlib"
+        ]
+      },
+      "tags": [
+        "Product Analytics",
+        "Data Analysis",
+        "SQL",
+        "A/B Testing"
+      ],
+      "links": {
+        "github": "https://github.com/ankitsingathia/ga4-product-analytics",
+        "demo": "https://ankitsingathia.github.io/ga4-product-analytics/docs/report.html",
+        "demoLabel": "Read the report"
+      },
+      "media": "ga4-analytics",
+      "tracks": [
+        "data"
+      ]
+    },
+    {
+      "id": "steel-peak-demand",
+      "title": "Steel Plant Peak-Demand Warning",
+      "description": "Forecasts a steel plant's power demand an hour ahead, on public data, and warns before a limit is crossed. The alert caught 77 of 78 crossings, against 52 for an operator watching current demand. It also shows why the 0.998 R² usually reported on this data comes from a leak; the honest figure is 0.93.",
+      "tracks": [
+        "data"
+      ],
+      "featured": true,
       "technologies": {
         "languages": [
           "Python"
         ],
         "frameworks": [
-          "Streamlit"
+          "scikit-learn",
+          "PyTorch"
+        ],
+        "libraries": [
+          "pandas",
+          "Matplotlib",
+          "pytest"
+        ]
+      },
+      "tags": [
+        "Forecasting",
+        "Machine Learning"
+      ],
+      "links": {
+        "github": "https://github.com/ankitsingathia/steel-peak-demand",
+        "demo": null
+      },
+      "media": "steel-peak-demand"
+    },
+    {
+      "id": "industrialsense",
+      "title": "IndustrialSense AI",
+      "description": "Early warning of bearing faults from vibration and motor current, on three public datasets. A threshold that follows slow drift cut false alarms by 91% and still caught all four failures, 49 to 120 hours ahead. On bearings it had never seen, the best score was 0.62, and the write-up says why.",
+      "tracks": [
+        "data"
+      ],
+      "featured": false,
+      "technologies": {
+        "languages": [
+          "Python",
+          "C"
+        ],
+        "frameworks": [
+          "PyTorch",
+          "FastAPI",
+          "React"
         ],
         "libraries": [
           "scikit-learn",
-          "pandas",
-          "Plotly",
-          "SQLite"
+          "ONNX",
+          "pytest"
         ]
       },
       "tags": [
         "Machine Learning",
-        "Healthcare",
-        "Python",
-        "Streamlit"
+        "Signal Processing"
       ],
       "links": {
-        "github": "https://github.com/ankitsingathia/MDPS",
-        "demo": "https://lb6qshk8uqrhexvgmuthwy.streamlit.app/"
+        "github": "https://github.com/ankitsingathia/industrialsense-ai",
+        "demo": null
       },
-      "media": "mdps"
+      "media": "industrialsense"
     },
     {
-      "id": "portfolio",
-      "title": "Portfolio Website",
-      "description": "A modern, responsive portfolio website built with React and TypeScript to showcase projects and professional experience.",
-      "featured": true,
-      "category": "small",
+      "id": "uav-tracking",
+      "title": "Drone Traffic Counting",
+      "description": "Counts vehicles in drone video. I fine-tuned the detector and wrote the trackers from scratch, with correction for camera movement. On 17 test videos, identity switches fell by 80% and the vehicle count error from 56% to 24%.",
+      "tracks": [
+        "data"
+      ],
+      "featured": false,
       "technologies": {
         "languages": [
-          "TypeScript",
-          "SASS",
-          "HTML"
+          "Python"
         ],
         "frameworks": [
-          "React"
+          "YOLOv8",
+          "OpenCV"
         ],
         "libraries": [
-          "React Router",
-          "Styled Components"
+          "NumPy",
+          "pytest"
         ]
       },
       "tags": [
-        "Web App",
-        "Portfolio",
-        "React"
+        "Machine Learning",
+        "Computer Vision"
       ],
       "links": {
-        "github": "https://github.com/ankitsingathia/my-Portfolio",
-        "demo": "https://ankitsingathia.github.io/my-Portfolio"
+        "github": "https://github.com/ankitsingathia/uav-vehicle-tracking",
+        "demo": null
       },
-      "media": "portfolio"
+      "media": "uav-tracking"
     }
   ]
 }

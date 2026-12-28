@@ -2,6 +2,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import styled, { keyframes, css } from 'styled-components';
 import spaceship from '../../assets/spaceship/webp/spaceship.webp'; // Importing spaceship image
 import talksData from '../../data/talks.json';
+import { Track, useTrack } from '../../track';
+import TrackSwitch from '../track_switch/track_switch';
 import { gradientShift } from '../../styles/animations';
 
 // Main container for the hero section
@@ -266,18 +268,27 @@ const topLines = [
   "Glad you stopped by.",
 ]; // Array of possible headline texts
 
-const typewriterTexts = [
-  "Graduate Engineer Trainee @ Jindal SAW",
-  "Ex-Software Development Intern @ Airtel",
-  "B.Tech ECE @ MNIT Jaipur, 2026",
-  "Software engineer who works with data",
-  "SQL, Python, React, Node",
-  "LeetCode 1887 (Knight)",
-  "CodeChef 3-Star"
-]; // Array of texts for the typewriter effect
+const typewriterTexts: Record<Track, string[]> = {
+  software: [
+    "Graduate Engineer Trainee @ Jindal SAW",
+    "React, Node.js, Python, C++",
+    "Real-time apps, tested in CI",
+    "Ex-Software Development Intern @ Airtel",
+    "LeetCode 1887 (Knight)",
+    "B.Tech ECE @ MNIT Jaipur, 2026",
+  ],
+  data: [
+    "Graduate Engineer Trainee @ Jindal SAW",
+    "SQL, Python, Power BI, Excel",
+    "BigQuery, dbt, DuckDB",
+    "I check the data before the answer",
+    "B.Tech ECE @ MNIT Jaipur, 2026",
+  ],
+}; // Lines for the typewriter effect, per view
 
 // Main Hero component
 const Hero: React.FC = () => {
+  const { track } = useTrack();
   const [circles, setCircles] = useState<CircleProps[]>([]); // State to manage circles
   const [topLine, setTopLine] = useState(''); // State for random headline
   const [currentText, setCurrentText] = useState(''); // State for typewriter text
@@ -316,46 +327,38 @@ const Hero: React.FC = () => {
     setTopLine(topLines[Math.floor(Math.random() * topLines.length)]);
   }, []);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
-    // Typewriter effect
-    const typeWriter = () => {
-      let i = 0;
-      let textPos = 0;
-      let currentString = typewriterTexts[i];
-      const speed = 100; // Typing speed
-      const deleteSpeed = 50; // Deleting speed
-      const waitTime = 2000; // Time before deleting starts
+    // Typewriter effect. Restarts with the new lines when the view changes, so
+    // the pending timer has to be cleared or two loops would type over each other.
+    const texts = typewriterTexts[track];
+    const speed = 100; // Typing speed
+    const deleteSpeed = 50; // Deleting speed
+    const waitTime = 2000; // Time before deleting starts
+    let line = 0;
+    let length = 0;
+    let deleting = false;
+    let timer: number;
 
-      // Function to handle typing the text
-      function type() {
-        setCurrentText(currentString.substring(0, textPos));
+    const tick = () => {
+      const text = texts[line];
+      setCurrentText(text.substring(0, length));
 
-        if (textPos++ === currentString.length) {
-          setTimeout(() => deleteText(), waitTime); // Wait and start deleting
-        } else {
-          setTimeout(type, speed); // Continue typing
-        }
+      if (!deleting && length === text.length) {
+        deleting = true;
+        timer = window.setTimeout(tick, waitTime);
+      } else if (deleting && length === 0) {
+        deleting = false;
+        line = (line + 1) % texts.length;
+        timer = window.setTimeout(tick, speed);
+      } else {
+        length += deleting ? -1 : 1;
+        timer = window.setTimeout(tick, deleting ? deleteSpeed : speed);
       }
-
-      // Function to handle deleting the text
-      function deleteText() {
-        setCurrentText(currentString.substring(0, textPos));
-
-        if (textPos-- === 0) {
-          i = (i + 1) % typewriterTexts.length; // Cycle through text array
-          currentString = typewriterTexts[i]; // Get next string
-          setTimeout(type, speed); // Start typing again
-        } else {
-          setTimeout(deleteText, deleteSpeed); // Continue deleting
-        }
-      }
-
-      type(); // Start the typewriter effect
     };
 
-    typeWriter(); // Invoke the typewriter function on component mount
-  }, []);
+    tick();
+    return () => window.clearTimeout(timer);
+  }, [track]);
 
   useEffect(() => {
     // Create new circles every 333 milliseconds for the spaceship animation
@@ -404,6 +407,7 @@ const Hero: React.FC = () => {
         <Headline>{topLine}</Headline>
         <GradientText>I'm Ankit Singathia.</GradientText>
         <TypewriterText>{currentText}</TypewriterText>
+        <TrackSwitch />
         {isFuture && talk ? (
           <TalkLink
             href={talk.website}
@@ -416,7 +420,7 @@ const Hero: React.FC = () => {
           <TalkLink
             href="mailto:toankitsingathia@gmail.com?subject=Opportunity"
           >
-            Open to SDE and data roles: <span className="event-name">get in touch</span>
+            Open to {track === 'data' ? 'data analyst' : 'software'} roles: <span className="event-name">get in touch</span>
           </TalkLink>
         )}
       </LeftContainer>

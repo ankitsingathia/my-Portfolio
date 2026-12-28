@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { HashRouter as Router } from 'react-router-dom';
+import { TrackProvider } from './track';
 
 // @ts-ignore
 import Header from './components/header/header.tsx';
@@ -36,6 +37,7 @@ const AppContainer = styled.div`
 const App: React.FC = () => {
   return (
     <Router>
+      <TrackProvider>
       <AppContainer>
         <a className="skip-link" href="#main-content">
           Skip to main content
@@ -59,6 +61,7 @@ const App: React.FC = () => {
         <Footer />
         {/* <ChatBubble /> */}
       </AppContainer>
+      </TrackProvider>
     </Router>
   );
 }

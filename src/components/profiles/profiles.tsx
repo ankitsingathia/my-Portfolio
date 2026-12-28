@@ -10,8 +10,8 @@ const Profiles: React.FC = () => {
       link: 'https://leetcode.com/u/AnkitSingahia/',
       icon: <SiLeetcode />,
       color: '#ffa116',
-      rating: '1000+ solved (Rating: 1790)',
-      description: 'Arrays, DP, graphs, trees, and system design problems for technical interviews.'
+      rating: '1,000+ solved (Rating: 1887, Knight)',
+      description: 'Top 5.2% in contests, over 45 contests.'
     },
     {
       platform: 'CodeChef',
@@ -19,8 +19,8 @@ const Profiles: React.FC = () => {
       link: 'https://www.codechef.com/users/ankitsingathia',
       icon: <SiCodechef />,
       color: '#5b4638',
-      rating: '3-Star (1651)',
-      description: 'Competitive programming profile with 30 solved problems.'
+      rating: '3-Star (max 1656)',
+      description: 'Rated contest profile.'
     }
   ];
 

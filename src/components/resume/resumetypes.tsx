@@ -3,6 +3,8 @@ export interface ResumeEntry {
     company: string;
     dates: string;
     bulletPoints?: string[];
+    /** Views this entry is shown in. Omitted means both. */
+    tracks?: string[];
 }
 
 export interface ResumeSection {

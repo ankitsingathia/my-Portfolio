@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./about.scss";
+import { useTrack } from "../../track";
 
 import portrait from "../../assets/me/webp/potrait.webp";
 import headshot from "../../assets/me/webp/headshot.webp";
@@ -12,6 +13,7 @@ const photos = [
 const CROSSFADE_INTERVAL_MS = 5000;
 
 const About: React.FC = () => {
+  const { track } = useTrack();
   // Start on a random photo (as before), then alternate between them.
   const [index, setIndex] = useState(() =>
     Math.floor(Math.random() * photos.length)
@@ -34,9 +36,14 @@ const About: React.FC = () => {
         <div className="about-text">
           <h2 className="about-title">About Me</h2>
           <p>
-            Hello! My name is <span className="purple-text">Ankit Singathia</span>.
-            I'm a passionate developer and a <span className="purple-text">Graduate from MNIT Jaipur</span>, where I completed my B.Tech in Electronics and Communication Engineering.
-            Most recently, I completed a internship as a{" "}
+            I'm <span className="purple-text">Ankit Singathia</span>, an engineer who writes software and works with data.
+            I graduated in Electronics and Communication Engineering from{" "}
+            <span className="purple-text">MNIT Jaipur</span> in 2026 and work as a Graduate Engineer Trainee in
+            Energy &amp; Utilities at <span className="purple-text">Jindal SAW, Nashik</span>.
+          </p>
+          <p>
+            At work I replaced a five-step Excel billing process with a web app, and checked its output cell by cell
+            against the team's own workbooks. Before that I was a{" "}
             <span className="purple-text">
               Software Development Intern at{" "}
               <a
@@ -44,30 +51,30 @@ const About: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Bharti Airtel Limited
+                Bharti Airtel
               </a>
-            </span>.
+            </span>, building a chat backend for support agents.
+          </p>
+          {track === "data" ? (
+            <p>
+              In data work I test the numbers before I trust them. In Google's store data I found three tracking
+              faults before measuring the funnel. In US fund filings I removed $44.6bn of double counting before
+              ranking the borrowers.
+            </p>
+          ) : (
+            <p>
+              In software I like the parts that break quietly: two people typing on the same line, a server that
+              restarts mid-edit, an AI answer that sounds right and isn't.{" "}
+              <span className="purple-text">CodeTogether</span> and <span className="purple-text">ConfigTrace</span>{" "}
+              are both about that.
+            </p>
+          )}
+          <p>
+            Outside code I make films. I was <span className="purple-text">General Secretary of the Film Making Club</span> at
+            MNIT, leading a team of more than 20.
           </p>
           <p>
-            My interests are deeply rooted in
-            <span className="purple-text">
-              {" "}
-              Full-Stack Development, AI/ML, and Competitive Programming.
-            </span> {" "}
-            I practice on LeetCode and CodeChef and enjoy solving complex algorithmic problems.
-          </p>
-          <p>
-            I love building applications that solve real-world problems. Whether it's an AI-powered trip planner like <span className="purple-text">Wanderly</span> or a professional AI diagnostic system like <span className="purple-text">MDPS</span>, I strive to create seamless user experiences with modern technologies like React, Node.js, and Generative AI.
-          </p>
-          <p>
-            Beyond coding, I have a keen interest in film making and marketing. I've served as the{" "}
-            <span className="purple-text">General Secretary of the Film Making Club</span> at MNIT and was a core member of the marketing team for <span className="purple-text">Blitzschlag</span>, Rajasthan's largest college cultural fest.
-          </p>
-          <p>
-            When I'm not coding or participating in hackathons, you'll find me exploring new technologies, participating in competitive programming contests, or working on creative film projects.
-          </p>
-          <p>
-            If you want to keep up to date with my work or collaborate on an exciting project, definitely connect with me over on{" "}
+            You can reach me on{" "}
             <a
               href="https://www.linkedin.com/in/ankit-singathia-467203258/"
               target="_blank"
